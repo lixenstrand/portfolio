@@ -2,7 +2,7 @@
 
 ### Users
 
-Primär målgrupp är rekryterare, rekryterande chefer och tekniska beslutsfattare som snabbt vill förstå vem Magnus är, vad han har byggt och vilken nytta arbetet har skapat. Sajten används som stöd vid jobbansökningar och ska på kort tid ge tillräckligt förtroende för att läsa vidare, öppna CV:t eller ta kontakt.
+Primär målgrupp är rekryterare, rekryterande chefer och tekniska beslutsfattare som snabbt vill förstå vem Magnus är, vad han har byggt och vilken nytta arbetet har skapat. Sajten ska göra det enkelt att läsa om projekten, öppna CV:t och ställa frågor om arbetet.
 
 ### Brand Personality
 

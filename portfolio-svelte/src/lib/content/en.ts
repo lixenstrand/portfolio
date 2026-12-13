@@ -45,8 +45,8 @@ export const en: typeof sv = {
 	},
 
 	contact: {
-		title: 'Get in touch',
-		text: 'Want to talk about AI, ERP systems or improving business processes?',
+		title: 'Contact',
+		text: 'I’m happy to answer questions about my projects.',
 		linkedinLabel: 'LinkedIn, opens in a new tab'
 	},
 

@@ -47,8 +47,8 @@ export const sv = {
 	},
 
 	contact: {
-		title: 'Hör gärna av dig',
-		text: 'Vill du prata om AI, affärssystem eller verksamhetsutveckling?',
+		title: 'Kontakt',
+		text: 'Jag svarar gärna på frågor om mina projekt.',
 		linkedinLabel: 'LinkedIn, öppnas i ny flik'
 	},
 

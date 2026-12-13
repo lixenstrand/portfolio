@@ -1,6 +1,6 @@
 # Magnus Lixenstrand – portfolio
 
-Personlig portfolio för Magnus Lixenstrand med fokus på automation, systemintegration och verksamhetsnära utveckling. Webbplatsen visar konkreta projekt, arbetssätt och mätbara resultat och används som stöd vid jobbsökande.
+Personlig portfolio för Magnus Lixenstrand med fokus på automation, systemintegration och verksamhetsnära utveckling. Webbplatsen visar konkreta projekt, arbetssätt och mätbara resultat.
 
 ## Teknik
 
