@@ -28,8 +28,8 @@ const jobSearch = /jag söker (?:roller|jobb|nya utmaningar)|I(?:[’']m| am) lo
 const majoByLang = { sv: 'Jag vidareutvecklar Majo, en Android TV-app', en: 'I’m continuing to develop Majo, an Android TV app' };
 
 const previewByLang = {
-	sv: '/images/og-magnus-lixenstrand-sv.jpg',
-	en: '/images/og-magnus-lixenstrand-en.jpg'
+	sv: '/images/og-magnus-lixenstrand-sv.jpg?v=2',
+	en: '/images/og-magnus-lixenstrand-en.jpg?v=2'
 };
 
 const cvByLang = {
@@ -117,6 +117,32 @@ for (const { path, lang, sv, en } of pages) {
 			const res = await fetch(base + a.href);
 			assert.equal(res.status, 200, `${a.href} answers ${res.status}`);
 			assert.equal(res.headers.get('content-type'), 'application/pdf');
+		}
+	});
+
+	test(`${path} has one contact area with both CVs, email and LinkedIn`, async () => {
+		const html = await get(path);
+		const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
+		assert.ok(footer?.includes('id="kontakt"'));
+		assert.equal((html.match(/ id="kontakt"/g) ?? []).length, 1);
+		for (const scheme of ['mailto:', 'https://www.linkedin.com/']) {
+			const matching = links(html).filter((a) => a.href?.startsWith(scheme));
+			assert.equal(matching.length, 1, scheme);
+			assert.ok(footer.includes(matching[0].href));
+		}
+		const cvPaths = links(footer).filter((a) => a.href?.startsWith('/cv/')).map((a) => new URL(a.href, base).pathname);
+		assert.deepEqual(cvPaths, [cvByLang[lang], cvByLang[otherByLang[lang]]]);
+	});
+
+	test(`${path} has a target for every section link`, async () => {
+		const html = await get(path);
+		const destinations = new Map([[path, html]]);
+		for (const { href } of links(html)) {
+			if (!href?.includes('#')) continue;
+			const url = new URL(href, base + path);
+			if (url.origin !== new URL(base).origin || !url.hash) continue;
+			if (!destinations.has(url.pathname)) destinations.set(url.pathname, await get(url.pathname));
+			assert.ok(destinations.get(url.pathname).includes(` id="${url.hash.slice(1)}"`), href);
 		}
 	});
 

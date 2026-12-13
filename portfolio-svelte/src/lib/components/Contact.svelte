@@ -2,13 +2,16 @@
 	import { texts } from '$lib/content';
 
 	const t = $derived(texts());
+	const email = 'mlixenstrand@gmail.com';
 </script>
 
-<section id="kontakt" class="contact" aria-labelledby="kontakt-rubrik">
-	<h2 id="kontakt-rubrik">{t.contact.title}</h2>
+<section id="kontakt" class="contact" aria-labelledby="kontakt-rubrik" tabindex="-1">
+	<h2 id="kontakt-rubrik" class="eyebrow">{t.contact.title}</h2>
 	<div class="contact-body">
-		<p>{t.contact.text}</p>
-		<a class="contact-email" href="mailto:mlixenstrand@gmail.com">mlixenstrand@gmail.com</a>
+		<a class="contact-email" href="mailto:{email}">
+			{email}
+			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4 M4 4h16v16"/></svg>
+		</a>
 		<ul class="contact-links">
 			<li><a href="https://www.linkedin.com/in/magnus-lixenstrand/" target="_blank" rel="noopener noreferrer" aria-label={t.contact.linkedinLabel}>LinkedIn</a></li>
 			<li><a href={t.cv.href} target="_blank" rel="noopener noreferrer" aria-label={t.cv.linkLabel}>{t.cv.link}</a></li>

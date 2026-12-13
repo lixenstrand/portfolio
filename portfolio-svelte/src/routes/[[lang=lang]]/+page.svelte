@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onDestroy, onMount } from 'svelte';
 	import { pathTo, texts } from '$lib/content';
 	import PageMeta from '$lib/components/PageMeta.svelte';
 	import turnFrames from '$lib/truck-turn.json';
@@ -10,8 +11,8 @@
 	const flow = $derived(t.home.erp.flow);
 	const shots = $derived(flow.filter((f) => f.shot).length);
 	const dwell = 4500; // per shot without the truck
-	let active = $state(1);
-	let prev = $state(1);
+	let active = $state(0);
+	let prev = $state(0);
 	let back = $state(false); // the next shot uncovers the last one in the truck's direction,
 	let slow = $state(false); // at the truck's pace
 	let playing = $state(false);
@@ -23,13 +24,13 @@
 	let seen = $state(false); // load all shots once the section is near
 	let flowEl: HTMLOListElement;
 	let showEl: HTMLDivElement;
-	let frameEl: HTMLDivElement;
+	let frameEl: HTMLAnchorElement;
 	const shown = $derived(flow[active]);
 
 	// The truck drives on its own: slowly to the next step, uncovering its shot on the way.
 	// A click takes over: the truck goes straight there and the tour stops.
 	// It never reverses along the road: to head the other way it makes a three-point turn.
-	let at = $state(1);
+	let at = $state(0);
 	let truck = $state({ x: 0, y: 0, left: false, driving: false, fast: true, gone: false, jump: false });
 	let truckEl: HTMLDivElement;
 	let trip = 0; // the latest trip; an older one stops where it is
@@ -85,8 +86,8 @@
 	async function go(id: number) {
 		await turning;
 		const to = stop(at);
-		if (id !== trip || !to) return;
-		if (!wide || reduced) {
+		if (id !== trip || !to || !truckEl) return;
+		if (reduced) {
 			await place(to);
 			truck.driving = false;
 			return;
@@ -109,7 +110,7 @@
 	// Where the truck stops for a step: its node on the road
 	function stop(i: number) {
 		const li = flowEl?.children[i] as HTMLElement | undefined;
-		if (!li) return;
+		if (!li || !wide) return;
 		const node = getComputedStyle(li, '::before');
 		return {
 			x: li.offsetLeft + parseFloat(node.left) + parseFloat(node.width) / 2,
@@ -159,6 +160,7 @@
 	// The three-point turn, rendered in Blender: a side road opens behind the truck,
 	// it backs in and drives out the other way. Turning back to the right plays it backwards.
 	let turning: Promise<void> | undefined;
+	let turnSession = 0; // a turn ends early on teardown, layout changes or reduced motion
 	let turnAt = $state({ x: 0, y: 0 }); // where the truck faces right at the turn's first frame
 	let turnFrame = $state(-1);
 	let sideRoad = $state<'' | 'open' | 'fade'>('');
@@ -183,22 +185,27 @@
 	}
 
 	async function turn() {
+		const session = ++turnSession;
 		const toLeft = !truck.left;
-		const right = toLeft ? truck.x : truck.x + turnLength();
+		const length = turnLength();
+		const right = toLeft ? truck.x : truck.x + length;
 		turnAt = { x: right, y: truck.y };
 		sideRoad = 'open';
 		await Promise.all([preload(), tween(450, (t) => (roadGrown = 1 - (1 - t) ** 3))]);
+		if (session !== turnSession) return;
 		const { frames: count, fps } = turnFrames;
 		await tween((count / fps) * 1000, (t) => {
 			const k = Math.min(count - 1, Math.floor(t * count));
 			turnFrame = toLeft ? k : count - 1 - k;
 		});
+		if (session !== turnSession) return;
 		truck.left = toLeft;
-		await place({ x: toLeft ? right - turnLength() : right, y: truck.y });
+		await place({ x: toLeft ? right - length : right, y: truck.y });
+		if (session !== turnSession) return;
 		turnFrame = -1;
 		sideRoad = 'fade';
 		setTimeout(() => {
-			if (sideRoad !== 'fade') return;
+			if (session !== turnSession || sideRoad !== 'fade') return;
 			sideRoad = '';
 			roadGrown = 0;
 		}, 700);
@@ -208,7 +215,9 @@
 	function tween(ms: number, step: (t: number) => void) {
 		return new Promise<void>((done) => {
 			const start = performance.now();
+			const session = turnSession;
 			const tick = (now: number) => {
+				if (session !== turnSession) return done();
 				const t = Math.min(1, (now - start) / ms);
 				step(t);
 				if (t < 1) requestAnimationFrame(tick);
@@ -220,13 +229,41 @@
 
 	// Phones: the strip scrolls to the shot, and a swipe picks one once it settles
 	let settle: ReturnType<typeof setTimeout>;
-	$effect(() => {
-		if (phone) frameEl.scrollTo({ left: active * frameEl.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
+	onDestroy(() => {
+		clearTimeout(settle);
+		trip++;
+		turnSession++;
+		arrive?.();
 	});
+
+	function navigateShots(event: KeyboardEvent) {
+		if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+		event.preventDefault();
+		pick((active + (event.key === 'ArrowRight' ? 1 : -1) + shots) % shots);
+	}
+
+	$effect(() => {
+		if (!phone) {
+			frameEl.scrollLeft = 0;
+			return;
+		}
+		const index = active;
+		const align = (behavior: ScrollBehavior) => frameEl.scrollTo({ left: index * frameEl.clientWidth, behavior });
+		align(reduced || !seen ? 'instant' : 'smooth');
+		let width = frameEl.clientWidth;
+		const resize = new ResizeObserver(() => {
+			if (frameEl.clientWidth !== width) align('instant');
+			width = frameEl.clientWidth;
+		});
+		resize.observe(frameEl);
+		return () => resize.disconnect();
+	});
+
 	function swiped() {
 		clearTimeout(settle);
 		settle = setTimeout(() => {
-			const i = Math.round(frameEl.scrollLeft / frameEl.clientWidth);
+			if (!phone || !frameEl.clientWidth) return;
+			const i = Math.min(shots - 1, Math.max(0, Math.round(frameEl.scrollLeft / frameEl.clientWidth)));
 			if (i !== active) pick(i);
 		}, 120);
 	}
@@ -239,6 +276,11 @@
 	// A hidden or motionless truck never arrives: stop the trip and put it on its step
 	function halt() {
 		trip++;
+		turnSession++;
+		turnFrame = -1;
+		sideRoad = '';
+		roadGrown = 0;
+		truck.gone = false;
 		truck.driving = false;
 		void place(stop(at));
 	}
@@ -246,16 +288,17 @@
 	// Phones advance when the dot's progress fill ends, so the dot and the strip stay in step
 	$effect(() => {
 		void active; // every new shot gets its full time
-		if (!playing || offscreen || hidden || phone || truck.driving) return;
+		if (!playing || offscreen || hidden || (phone && !reduced) || truck.driving) return;
 		const t = setTimeout(advance, wide ? 3000 : dwell);
 		return () => clearTimeout(t);
 	});
 
-	$effect(() => {
+	onMount(() => {
 		const motion = matchMedia('(prefers-reduced-motion: reduce)');
 		function updateMotion() {
 			reduced = motion.matches;
 			if (reduced) {
+				homePaused = true;
 				playing = false;
 				halt();
 			}
@@ -269,10 +312,10 @@
 			wide = truckFits.matches;
 			phone = small.matches;
 			if (!wide) halt();
+			else park();
 		}
 		updateLayout();
 		truckFits.onchange = small.onchange = updateLayout;
-		park();
 		const ro = new ResizeObserver(park);
 		ro.observe(flowEl);
 		const io = new IntersectionObserver(([e]) => {
@@ -288,12 +331,12 @@
 		};
 	});
 
-	// Hemma rolls through its views on its own until a view is picked
+	// The clips only run after Play. Picking a view keeps that clip on screen.
 	const home = $derived(t.home.side.hemma.views);
 	let homeNow = $state(0);
 	let homePrev = $state(0);
 	let homeAuto = $state(true);
-	let homePaused = $state(false);
+	let homePaused = $state(true);
 	let homeOff = $state(true);
 	let homeEl: HTMLElement;
 
@@ -301,18 +344,18 @@
 		if (i === homeNow) return;
 		homePrev = homeNow;
 		homeNow = i;
-		clips[i].currentTime = 0;
+		if (clips[i].currentTime) clips[i].currentTime = 0;
 	}
 
 	// Each view is a short clip; the next one wipes in when it ends
 	const clips: HTMLVideoElement[] = [];
 
 	$effect(() => {
-		clips.forEach((v, i) => (i === homeNow && !homeOff && !homePaused && !reduced ? v.play().catch(() => {}) : v.pause()));
+		clips.forEach((v, i) => (i === homeNow && !homeOff && !homePaused && !hidden ? v.play().catch(() => {}) : v.pause()));
 	});
 
 	function clipEnded(i: number) {
-		if (homePaused || reduced) return;
+		if (homePaused || homeOff || hidden || i !== homeNow) return;
 		if (homeAuto) homeShow((i + 1) % home.length);
 		else clips[i].play().catch(() => {});
 	}
@@ -386,17 +429,20 @@
 	<article id="offert" class="quote" aria-labelledby="offert-rubrik">
 		<div class="quote-inner">
 			<div>
-				<p class="quote-client">Nordic Metal Trade</p>
+				<p class="eyebrow">Nordic Metal Trade</p>
 				<h2 id="offert-rubrik">{t.home.quote.title}</h2>
 				<p>{t.home.quote.intro}</p>
 				<p>{t.home.quote.detail}</p>
-				<a href="#affarssystemet">{t.seeErp} <span aria-hidden="true">↓</span></a>
+				<a class="inline-link" href="#affarssystemet">{t.seeErp} <span aria-hidden="true">↓</span></a>
 			</div>
 			<figure>
 				<a href="/images/erp-offert.webp" aria-label={t.home.quote.open} target="_blank" rel="noopener">
-					<img src="/images/erp-offert-1200.webp" srcset="/images/erp-offert-1200.webp 1200w, /images/erp-offert.webp 2400w"
-						sizes="(max-width: 560px) 315vw, (max-width: 820px) 100vw, 46vw"
-						alt={t.home.quote.alt} width="2400" height="1500">
+					<span class="quote-image">
+						<img src="/images/erp-offert-1200.webp" srcset="/images/erp-offert-1200.webp 1200w, /images/erp-offert.webp 2400w"
+							sizes="(max-width: 560px) 340vw, (max-width: 820px) 100vw, (min-width: 1408px) 653px, 46vw"
+							alt={t.home.quote.alt} width="2400" height="1500">
+					</span>
+					<span class="quote-open">{t.home.quote.full} <span aria-hidden="true">↗</span></span>
 				</a>
 				<figcaption>{t.home.quote.caption}</figcaption>
 			</figure>
@@ -439,14 +485,13 @@
 			</div>
 
 			<figure class="shot" id="erp-skarmbild">
-				<a href="/images/{shown.shot}.webp" target="_blank" rel="noopener" aria-label={t.home.erp.shotLink(shown.step.replace('\u00AD', ''))}>
-					<div class="shot-frame" class:back class:slow bind:this={frameEl} onscroll={swiped}>
-						{#each flow as item, i}
-							{#if item.shot}
-								<img class:is-active={i === active} class:is-prev={i === prev && i !== active} src="/images/{item.shot}-1200.webp" srcset="/images/{item.shot}-1200.webp 1200w, /images/{item.shot}.webp 2400w" sizes="(min-width: 1212px) 1180px, (min-width: 821px) 60vw, calc(100vw - 2rem)" alt={i === active ? item.alt : ''} width="2400" height="1500" loading={seen ? 'eager' : 'lazy'}>
-							{/if}
-						{/each}
-					</div>
+				<a class="shot-frame" class:back class:slow bind:this={frameEl} onscroll={swiped} onkeydown={navigateShots}
+					href="/images/{shown.shot}.webp" target="_blank" rel="noopener" aria-label={t.home.erp.shotLink(shown.step)}>
+					{#each flow as item, i}
+						{#if item.shot}
+							<img class:is-active={i === active} class:is-prev={i === prev && i !== active} src="/images/{item.shot}-1200.webp" srcset="/images/{item.shot}-1200.webp 1200w, /images/{item.shot}.webp 2400w" sizes="(min-width: 1408px) 1210px, (min-width: 1100px) 86vw, (min-width: 821px) 60vw, calc(100vw - 2.75rem)" alt={i === active ? item.alt : ''} width="2400" height="1500" loading={seen || i === active ? 'eager' : 'lazy'}>
+						{/if}
+					{/each}
 				</a>
 				<div class="carousel" class:playing class:paused={offscreen || hidden} style="--dwell: {dwell}ms">
 					<button type="button" class="carousel-play" aria-label={playing ? t.home.erp.pause : t.home.erp.play} onclick={() => (playing = !playing)}>
@@ -456,8 +501,8 @@
 					</button>
 					{#each flow as item, i}
 						{#if item.shot}
-							<button type="button" class="carousel-dot" aria-current={i === active} aria-controls="erp-skarmbild" aria-label={t.home.erp.dot(i + 1, shots, item.step.replace('\u00AD', ''))} onclick={() => pick(i)}>
-								<span onanimationend={advance}></span>
+							<button type="button" class="carousel-dot" aria-current={i === active} aria-controls="erp-skarmbild" aria-label={t.home.erp.dot(i + 1, shots, item.step)} onclick={() => pick(i)}>
+								<span onanimationend={() => playing && active === i && advance()}></span>
 							</button>
 						{/if}
 					{/each}
@@ -481,26 +526,25 @@
 	</article>
 
 	<section class="agents" aria-labelledby="agent-rubrik">
-		<h2 id="agent-rubrik">{t.home.agents.title}</h2>
-		{#each t.home.agents.text as p}<p>{p}</p>{/each}
+		<div>
+			<h2 id="agent-rubrik">{t.home.agents.title}</h2>
+			{#each t.home.agents.text as p}<p>{p}</p>{/each}
+		</div>
+		<p class="agent-count"><strong>{t.home.agents.count}</strong> {t.home.agents.context}</p>
 	</section>
 
 	<section class="side" aria-labelledby="egna-rubrik">
 		<h2 id="egna-rubrik">{t.home.side.title}</h2>
 		<div class="side-grid">
-			<div class="side-list">
-				{#each t.home.side.projects as project}
-					<article>
-						<h3>{project.name}</h3>
-						<p>{project.text}</p>
-					</article>
-				{/each}
-			</div>
+			<article>
+				<h3>{t.home.side.hemma.title}</h3>
+				{#each t.home.side.hemma.text as p}<p>{p}</p>{/each}
+			</article>
 			<figure class="shot" bind:this={homeEl}>
 				<a href="/images/{home[homeNow].shot}.webp" target="_blank" rel="noopener" aria-label={t.home.side.hemma.link(home[homeNow].name)}>
 					<div class="shot-frame">
 						{#each home as item, i}
-							<video class:is-active={i === homeNow} class:is-prev={i === homePrev && i !== homeNow} bind:this={clips[i]} src="/images/{item.shot}.mp4" poster="/images/{item.shot}-poster.webp" aria-label={i === homeNow ? item.alt : undefined} aria-hidden={i !== homeNow} width="1290" height="900" muted playsinline preload={homeOff ? 'none' : 'auto'} onended={() => clipEnded(i)}></video>
+							<video class:is-active={i === homeNow} class:is-prev={i === homePrev && i !== homeNow} bind:this={clips[i]} src="/images/{item.shot}.mp4" poster="/images/{item.shot}-poster.webp" aria-label={i === homeNow ? item.alt : undefined} aria-hidden={i !== homeNow} width="1290" height="900" muted playsinline preload={homeOff || homePaused || i !== homeNow ? 'none' : 'auto'} onended={() => clipEnded(i)}></video>
 						{/each}
 					</div>
 				</a>
@@ -509,15 +553,24 @@
 						{#each home as item, i}
 							<button type="button" class="flow-step" aria-pressed={i === homeNow} onclick={() => ((homeAuto = false), homeShow(i))}>{item.name}</button>
 						{/each}
-						{#if !reduced}
-							<button type="button" class="clip-toggle" onclick={() => (homePaused = !homePaused)}>
-								{homePaused ? t.home.side.hemma.play : t.home.side.hemma.pause}
-							</button>
-						{/if}
+						<button type="button" class="clip-toggle" onclick={() => (homePaused = !homePaused)}>
+							<svg viewBox="0 0 16 16" aria-hidden="true">
+								{#if homePaused}<path d="M4.5 2.25v11.5L13.5 8z" />{:else}<path d="M4 2.5h2.75v11H4zM9.25 2.5H12v11H9.25z" />{/if}
+							</svg>
+							{homePaused ? t.home.side.hemma.play : t.home.side.hemma.pause}
+						</button>
 					</span>
 					{t.home.side.hemma.caption}
 				</figcaption>
 			</figure>
+		</div>
+		<div class="side-list">
+			{#each t.home.side.projects as project}
+				<article>
+					<h3>{project.name}</h3>
+					<p>{project.text}</p>
+				</article>
+			{/each}
 		</div>
 	</section>
 </section>

@@ -3,6 +3,11 @@ import { langOf } from '$lib/content';
 import { cvFiles } from '$lib/content/cv';
 
 export const handle: Handle = async ({ event, resolve }) => {
+	// Browsers also ask for this path when a screenshot opens in its own tab.
+	if (event.url.pathname === '/favicon.ico') {
+		return new Response(null, { status: 301, headers: { location: '/icon/favicon.ico' } });
+	}
+
 	// The old CV exposed a street address; send old links to the current CV.
 	if (event.url.pathname === '/cv/magnus_lixenstrand_cv.pdf') {
 		return new Response(null, { status: 301, headers: { location: cvFiles.sv } });

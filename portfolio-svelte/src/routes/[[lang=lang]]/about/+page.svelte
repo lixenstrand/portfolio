@@ -8,22 +8,27 @@
 <PageMeta title={t.about.title} description={t.about.description} type="profile" />
 
 <section class="hero hero-about" aria-labelledby="om-rubrik">
-	<div class="hero-copy">
+	<hgroup>
+		<p class="eyebrow">{t.nav.about}</p>
 		<h1 id="om-rubrik">{t.about.hero.title}</h1>
+	</hgroup>
+	<figure class="hero-portrait">
+		<img src="/images/IMG_0830_optimized.jpg"
+			srcset="/images/IMG_0830-480.webp 480w, /images/IMG_0830-800.webp 800w, /images/IMG_0830.webp 1200w"
+			sizes="(max-width: 820px) 38vw, 480px"
+			alt={t.portraitAlt} width="1200" height="1200" fetchpriority="high">
+	</figure>
+	<div class="hero-copy">
 		<p class="lede">{t.about.hero.lede}</p>
+		<p class="next-role">{t.about.hero.role}</p>
 		<div class="cta-group">
-			<a href="{pathTo('home')}#affarssystemet" class="cta-primary">{t.seeErp}</a>
-			<a href={t.cv.href} target="_blank" rel="noopener noreferrer" aria-label={t.cv.openLabel} class="cta-secondary">{t.cv.open}</a>
-			<a href={t.cvOther.href} target="_blank" rel="noopener noreferrer" aria-label={t.cvOther.label} class="cta-secondary" lang={t.cvOther.lang}>{t.cvOther.short}</a>
+			<a href="#erfarenhet" class="cta-primary">
+				{t.about.hero.experience}
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19M4 13l8 8 8-8"/></svg>
+			</a>
+			<a href="{pathTo('home')}#projects" class="cta-secondary">{t.nav.projects}</a>
 		</div>
 	</div>
-
-	<figure class="hero-portrait">
-		<picture>
-			<source type="image/webp" srcset="/images/IMG_0830-480.webp 480w, /images/IMG_0830-800.webp 800w, /images/IMG_0830.webp 1200w" sizes="(min-width: 821px) 22rem, 70vw">
-			<img src="/images/IMG_0830_optimized.jpg" alt={t.portraitAlt} width="1200" height="1200">
-		</picture>
-	</figure>
 </section>
 
 <div class="about">
@@ -31,25 +36,13 @@
 		<h2>{t.about.why.title}</h2>
 		<div class="about-text">
 			{#each t.about.why.text as p}<p>{p}</p>{/each}
+			<a class="inline-link" href="{pathTo('home')}#affarssystemet">
+				{t.seeErp} <span aria-hidden="true">→</span>
+			</a>
 		</div>
 	</section>
 
-	<section>
-		<h2>{t.about.erp.title}</h2>
-		<div class="about-text">
-			{#each t.about.erp.text as p}<p>{p}</p>{/each}
-			<p class="about-result">{t.about.erp.result.before}<strong>{t.about.erp.result.strong}</strong>{t.about.erp.result.after}</p>
-		</div>
-	</section>
-
-	<section>
-		<h2>{t.about.ai.title}</h2>
-		<div class="about-text">
-			{#each t.about.ai.text as p}<p>{p}</p>{/each}
-		</div>
-	</section>
-
-	<section aria-labelledby="vag-rubrik">
+	<section id="erfarenhet" aria-labelledby="vag-rubrik">
 		<h2 id="vag-rubrik">{t.about.path.title}</h2>
 		<div class="about-text">
 			<p class="track-key"><span class="key-dev">{t.about.path.dev}</span><span class="key-sales">{t.about.path.sales}</span></p>
@@ -85,7 +78,7 @@
 	<section>
 		<h2>{t.about.spare.title}</h2>
 		<div class="about-text">
-			{#each t.about.spare.text as p}<p>{p}</p>{/each}
+			<p>{t.about.spare.text}</p>
 		</div>
 	</section>
 </div>

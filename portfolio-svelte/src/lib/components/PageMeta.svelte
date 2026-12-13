@@ -28,4 +28,5 @@
 	<meta name="twitter:title" content={title}>
 	<meta name="twitter:description" content={description}>
 	<meta name="twitter:image" content={t.preview.image}>
+	<meta name="twitter:image:alt" content={t.preview.alt}>
 </svelte:head>

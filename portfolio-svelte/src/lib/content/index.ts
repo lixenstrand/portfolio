@@ -40,7 +40,9 @@ export function versions() {
 // The page being shown in the other language
 export function switcher() {
 	const lang: Lang = shownLang() === 'sv' ? 'en' : 'sv';
-	return { lang, name: languages[lang].language, href: pages[shownPage()][lang] };
+	// The translated page has the same section IDs. Keep the reader at the same section.
+	const hash = page.error ? '' : page.url.hash;
+	return { lang, name: languages[lang].language, href: pages[shownPage()][lang] + hash };
 }
 
 // The language of the page being shown

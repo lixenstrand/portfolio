@@ -14,7 +14,8 @@
 	let projectCurrent = $derived(
 		page.url.pathname === pathTo('home') && ['#projects', '#offert', '#affarssystemet'].includes(page.url.hash)
 	);
-	let aboutCurrent = $derived(page.url.pathname === pathTo('about'));
+	let contactCurrent = $derived(page.url.hash === '#kontakt');
+	let aboutCurrent = $derived(!contactCurrent && page.url.pathname === pathTo('about'));
 
 	function setBackgroundInert(inert: boolean) {
 		if (typeof document === 'undefined') return;
@@ -40,7 +41,7 @@
 		await tick();
 		await nextFrame();
 		await nextFrame();
-		menuFocusableElements()[0]?.focus();
+		if (hamburgerOpen) menuFocusableElements()[0]?.focus();
 	}
 
 	function closeMenu(restoreFocus = true) {
@@ -101,7 +102,7 @@
 
 <header class="site-header">
 	<nav class="site-nav" aria-label={t.nav.label}>
-		<a class="brand" aria-label="Magnus Lixenstrand" href={pathTo('home')} onclick={() => closeMenu(false)}>
+		<a class="brand" aria-label="ML · Magnus Lixenstrand · {t.nav.location}" href={pathTo('home')} onclick={() => closeMenu(false)}>
 			<span class="brand-name" aria-hidden="true">ML</span>
 			<span class="brand-location">{t.nav.location}</span>
 		</a>
@@ -110,7 +111,7 @@
 			<ul>
 				<li><a href="{pathTo('home')}#projects" class:current={projectCurrent} aria-current={projectCurrent ? 'location' : undefined} onclick={() => closeMenu(false)}>{t.nav.projects}</a></li>
 				<li><a href={pathTo('about')} class:current={aboutCurrent} aria-current={aboutCurrent ? 'page' : undefined} onclick={() => closeMenu(false)}>{t.nav.about}</a></li>
-				<li><a href="#kontakt" onclick={() => closeMenu(false)}>{t.nav.contact}</a></li>
+				<li><a href="#kontakt" class:current={contactCurrent} aria-current={contactCurrent ? 'location' : undefined} onclick={() => closeMenu(false)}>{t.nav.contact}</a></li>
 				<li><a href={other.href} hreflang={other.lang} lang={other.lang} onclick={() => closeMenu(false)}>{other.name}</a></li>
 			</ul>
 		</div>

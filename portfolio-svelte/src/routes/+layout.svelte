@@ -3,7 +3,6 @@
 	import { page } from '$app/state';
 	import { langOf, texts } from '$lib/content';
 	import Navigation from '$lib/components/Navigation.svelte';
-	import Contact from '$lib/components/Contact.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 
 	let { children }: { children?: Snippet } = $props();
@@ -19,6 +18,5 @@
 <Navigation />
 <main id="main-content">
 	{@render children?.()}
-	<Contact />
 </main>
 <Footer />
