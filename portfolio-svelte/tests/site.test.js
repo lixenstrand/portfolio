@@ -3,7 +3,7 @@
 // `npm test` builds first. Set BASE_URL to check a server that is already running instead.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 
@@ -155,6 +155,8 @@ for (const { path, lang } of homePages) {
 		const person = data.find((item) => item['@type'] === 'Person');
 		assert.equal(person?.name, 'Magnus Lixenstrand');
 		assert.equal(person.jobTitle, jobTitleByLang[lang]);
+		const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Stockholm' });
+		assert.equal(person.worksFor.name, today < '2027-03-01' ? 'Nordic Metal Trade AB' : 'JSC IT Partners');
 	});
 
 	// The order the spec gives: Affärssystemet, Agentflödet, then the personal projects
@@ -198,6 +200,35 @@ test('every file the stylesheets use is served', async () => {
 		assert.equal(res.status, 200, `${file} answers ${res.status}`);
 	}
 });
+
+for (const { path, lang } of pages.filter((page) => page.sv === '/about')) {
+	test(`${path} and its CV agree on the move to JSC IT Partners`, async () => {
+		const html = await get(path);
+		const cv = links(html).find((link) => !link.lang && link.href?.startsWith('/cv/'));
+		const res = await fetch(base + cv.href);
+		assert.equal(res.status, 200);
+		const pdf = execFileSync('pdftotext', ['-layout', '-', '-'], {
+			input: Buffer.from(await res.arrayBuffer()), encoding: 'utf8'
+		});
+		assert.ok(pdf.includes(jobTitleByLang[lang]));
+		assert.doesNotMatch(pdf, tailscale);
+		if (blocklist) assert.deepEqual(blocklist.filter((word) => pdf.toLowerCase().includes(word)), []);
+
+		const career = html.match(/<ol class="career">([\s\S]*?)<\/ol>/)?.[1];
+		assert.ok(career);
+		const entries = lang === 'sv'
+			? ['Från mars 2027', 'JSC IT Partners', 'Verksamhetsutvecklare', 'jul 2019–feb 2027', 'Nordic Metal Trade AB', 'aug 2025–feb 2027']
+			: ['From March 2027', 'JSC IT Partners', 'Business Process Developer', 'Jul 2019–Feb 2027', 'Nordic Metal Trade AB', 'Aug 2025–Feb 2027'];
+		for (const content of [career.replace(/<[^>]*>/g, ' '), pdf].map((s) => s.replace(/\s+/g, ' '))) {
+			let offset = 0;
+			for (const entry of entries) {
+				const found = content.indexOf(entry, offset);
+				assert.ok(found >= 0, `missing or out of order: ${entry}`);
+				offset = found + entry.length;
+			}
+		}
+	});
+}
 
 test('the old CV address leads to the Swedish CV', async () => {
 	const res = await fetch(base + '/cv/magnus_lixenstrand_cv.pdf', { redirect: 'manual' });

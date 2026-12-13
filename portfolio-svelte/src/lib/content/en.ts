@@ -46,7 +46,7 @@ export const en: typeof sv = {
 
 	contact: {
 		title: 'Get in touch',
-		text: `I’m looking for ${jobTitle} roles, in Jönköping or remote.`,
+		text: 'Want to talk about AI, ERP systems or improving business processes?',
 		linkedinLabel: 'LinkedIn, opens in a new tab'
 	},
 
@@ -68,8 +68,8 @@ export const en: typeof sv = {
 		description: `Magnus Lixenstrand is an ${jobTitle} in Jönköping, Sweden, building LLMs into real business workflows. He planned and built Nordic Metal Trade’s ERP system, which saves the team more than 20 hours a week.`,
 		knowsAbout: ['LLM applications', 'AI agents', 'Model Context Protocol (MCP)', 'Retrieval-augmented generation (RAG)', 'LLM evals'],
 		hero: {
-			lede: 'I automate away unnecessary manual work, these days with LLMs. Twelve years in sales taught me where work gets stuck, so I planned and built Nordic Metal Trade’s ERP system from scratch. Today I’m its product owner and sole developer.',
-			proof: { before: 'About ten colleagues use the system every day, and it saves the team more than ', strong: '20 hours a week', after: '.' }
+			lede: 'Twelve years in sales taught me where work gets stuck. As product owner and sole developer, I built Nordic Metal Trade’s ERP system from scratch. That cut the time to prepare a quote from 30 to 5 minutes.',
+			proof: { before: 'About ten people use the system every day, and it saves the team more than ', strong: '20 hours a week', after: '.' }
 		},
 		erp: {
 			title: 'An in-house ERP system for the whole workflow',
@@ -102,7 +102,7 @@ export const en: typeof sv = {
 		agents: {
 			title: 'The agent workflow',
 			text: [
-				'I develop the ERP system with AI coding agents that take an issue all the way to a reviewed and merged PR, with me as the final check. More than 3,200 of the system’s 10,000-plus commits were made with agents.',
+				'I use AI coding agents to take an issue all the way to a reviewed and merged pull request. I have the final say. More than 3,200 of the system’s 10,000-plus commits were made with agents.',
 				'If the tests fail, the agent fixes the problem itself, and I only take over if the same failure remains after three attempts. Another agent reviews the plan and the code, and the agents are spread across three computers based on how much quota and capacity is left.'
 			]
 		},
@@ -128,10 +128,10 @@ export const en: typeof sv = {
 
 	about: {
 		title: `About Magnus Lixenstrand, ${jobTitle} – from sales to AI`,
-		description: `Magnus Lixenstrand is an ${jobTitle}. He spent twelve years in sales, planned and built Nordic Metal Trade’s ERP system and now builds LLMs into it. About his background and skills.`,
+		description: `Magnus Lixenstrand is an ${jobTitle}. He built Nordic Metal Trade’s ERP system. His role at JSC IT Partners as a Business Process Developer starts in March 2027.`,
 		hero: {
 			title: `Twelve years in sales, now an ${jobTitle}`,
-			lede: 'My years in sales taught me where work gets stuck. I built Nordic Metal Trade’s ERP system and own it today, from requirements to operations. Now I’m building LLMs into it.'
+			lede: 'I went from selling steel to building Nordic Metal Trade’s ERP system and its AI assistant. From March 2027, my role is Business Process Developer at JSC IT Partners.'
 		},
 		why: {
 			title: 'Why I started building systems',
@@ -141,14 +141,14 @@ export const en: typeof sv = {
 			title: 'The ERP system',
 			text: [
 				'At Nordic Metal Trade, I started by automating the quote flow. That was the beginning of the company’s ERP system, which I then planned and built. The system covers CRM, material enquiries, quotes, orders, purchasing, stock, certificates and transport, and is connected to Fortnox, Shiplink, Unifaun/nShift and Microsoft 365.',
-				'I’m the product owner and sole developer, and I was project lead for the rollout: testing, training and the switch from the old system.'
+				'As product owner and sole developer, I led the rollout, from testing and training to the switch from the old system.'
 			],
 			result: { before: 'The system has ', strong: 'about ten users and saves the team more than 20 hours a week', after: '.' }
 		},
 		ai: {
 			title: 'From systems to AI',
 			text: [
-				'Today I also build LLMs into the ERP system. Its AI assistant answers colleagues’ questions about orders, stock, materials and routines. It can also create customers and turn enquiries into quotes, but only once the user confirms.',
+				'I integrated LLMs into the ERP system. Its AI assistant answers users’ questions about orders, stock, materials and routines. It can also create customers and turn enquiries into quotes, but only once the user confirms.',
 				'I develop with AI coding agents that take an issue all the way to a reviewed and merged PR, and I’m the final check.'
 			]
 		},
@@ -158,11 +158,17 @@ export const en: typeof sv = {
 			sales: 'Sales and business',
 			career: [
 				{
-					period: 'Jul 2019–present',
+					period: 'From March 2027',
+					org: 'JSC IT Partners',
+					track: 'dev',
+					titles: ['Business Process Developer']
+				},
+				{
+					period: 'Jul 2019–Feb 2027',
 					org: 'Nordic Metal Trade AB',
 					track: 'both',
-					titles: ['Systems Developer and System Owner, Aug 2025–present', 'B2B Sales Representative, also responsible for development, Jul 2019–Jul 2025 (80% sales, 20% development)'],
-					text: 'Planned and built the company’s ERP system, and today I’m its product owner and sole developer. As a salesperson, I accounted for roughly half of the company’s sales in 2021.'
+					titles: ['Systems Developer and System Owner, Aug 2025–Feb 2027', 'B2B Sales Representative, also responsible for development, Jul 2019–Jul 2025 (80% sales, 20% development)'],
+					text: 'Planned and built the company’s ERP system as product owner and sole developer. As a salesperson, I accounted for roughly half of the company’s sales in 2021.'
 				},
 				{
 					period: 'Oct 2017–Aug 2019',
@@ -188,7 +194,7 @@ export const en: typeof sv = {
 			items: [
 				{ area: 'Development', items: 'Python, FastAPI, Flask, SvelteKit, TypeScript, MySQL, REST APIs, VBA' },
 				{ area: 'Operations and integration', items: 'Docker, Linux, Google Cloud, GitHub Actions, Fortnox, Microsoft 365, n8n' },
-				{ area: 'AI', items: 'Claude Code, Codex, agent workflows with code review, AI assistants' },
+				{ area: 'AI', items: 'LLM applications, AI agents, MCP, RAG, evals, Claude Code, Codex' },
 				{ area: 'Business process', items: 'Requirements analysis, process mapping, project management, system rollout, user support' },
 				{ area: 'Commercial', items: 'B2B sales, negotiation, procurement, budgeting' },
 				{ area: 'Languages', items: 'Swedish (native), English (fluent)' }

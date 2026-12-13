@@ -2,7 +2,9 @@
 	import { texts } from '$lib/content';
 	import PageMeta from '$lib/components/PageMeta.svelte';
 	import turnFrames from '$lib/truck-turn.json';
+	import type { PageProps } from './$types';
 
+	let { data }: PageProps = $props();
 	const t = $derived(texts());
 
 	const flow = $derived(t.home.erp.flow);
@@ -326,7 +328,7 @@
 		url: 'https://magnuslixenstrand.com',
 		image: 'https://magnuslixenstrand.com/images/IMG_0830_optimized.jpg',
 		jobTitle: t.jobTitle,
-		worksFor: { '@type': 'Organization', name: 'Nordic Metal Trade AB' },
+		worksFor: { '@type': 'Organization', name: data.employer },
 		description: t.home.description,
 		email: 'mlixenstrand@gmail.com',
 		address: { '@type': 'PostalAddress', addressLocality: 'Jönköping', addressCountry: 'SE' },

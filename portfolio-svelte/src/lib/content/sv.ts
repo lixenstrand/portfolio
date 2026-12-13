@@ -48,7 +48,7 @@ export const sv = {
 
 	contact: {
 		title: 'Hör gärna av dig',
-		text: `Jag söker roller som ${jobTitle}, i\u00A0Jönköping eller på\u00A0distans.`,
+		text: 'Vill du prata om AI, affärssystem eller verksamhetsutveckling?',
 		linkedinLabel: 'LinkedIn, öppnas i ny flik'
 	},
 
@@ -71,8 +71,8 @@ export const sv = {
 		// Only AI and LLM knowledge that his code backs up
 		knowsAbout: ['LLM-applikationer', 'AI-agenter', 'Model Context Protocol (MCP)', 'Retrieval-augmented generation (RAG)', 'Evals för LLM:er'],
 		hero: {
-			lede: 'Jag bygger bort onödigt manuellt arbete, numera med LLM:er. Tolv år i försäljning lärde mig var arbetet fastnar, så jag planerade och byggde Nordic Metal Trades affärssystem från grunden. I dag är jag produktägare och ensam utvecklare.',
-			proof: { before: 'Systemet används varje dag av ungefär tio kollegor och sparar teamet över ', strong: '20 timmar i veckan', after: '.' }
+			lede: 'Tolv år i försäljning lärde mig var arbetet fastnar. Som produktägare och ensam utvecklare byggde jag Nordic Metal Trades affärssystem från grunden. Det kortade tiden för en offert från 30 till 5 minuter.',
+			proof: { before: 'Systemet används varje dag av ungefär tio personer och sparar teamet över ', strong: '20 timmar i veckan', after: '.' }
 		},
 		erp: {
 			title: 'Ett eget affärssystem för hela flödet',
@@ -106,7 +106,7 @@ export const sv = {
 		agents: {
 			title: 'Agentflödet',
 			text: [
-				'Jag utvecklar affärssystemet med AI-kodagenter som tar ett ärende hela vägen till en granskad och mergad PR, med mig som sista instans. Över 3\u00A0200 av systemets drygt 10\u00A0000 commits är gjorda med agenter.',
+				'När jag utvecklar med AI-kodagenter tar de ett ärende hela vägen till en granskad och mergad PR. Jag har sista ordet. Över 3\u00A0200 av systemets drygt 10\u00A0000 commits är gjorda med agenter.',
 				'Blir testerna röda lagar agenten felet själv, och först om samma fel kvarstår efter tre försök tar jag över. En annan agent granskar planen och koden, och agenterna fördelas över tre datorer efter hur mycket kvot och kapacitet som finns kvar.'
 			]
 		},
@@ -132,10 +132,10 @@ export const sv = {
 
 	about: {
 		title: `Om Magnus Lixenstrand, ${jobTitle} – från försäljning till AI`,
-		description: `Magnus Lixenstrand är ${jobTitle}. Han sålde i tolv år, planerade och byggde Nordic Metal Trades affärssystem och bygger nu in LLM:er i det. Om hans bakgrund och kompetenser.`,
+		description: `Magnus Lixenstrand är ${jobTitle}. Han byggde Nordic Metal Trades affärssystem och arbetar från mars 2027 som verksamhetsutvecklare på JSC IT Partners.`,
 		hero: {
 			title: `Tolv år som säljare, nu ${jobTitle}`,
-			lede: 'Säljåren lärde mig var arbetet fastnar. Jag byggde Nordic Metal Trades affärssystem och äger det i dag, från kravställning till drift. Nu bygger jag in LLM:er i det.'
+			lede: 'Jag gick från att sälja stål till att bygga Nordic Metal Trades affärssystem och dess AI-assistent. Från mars 2027 arbetar jag som verksamhetsutvecklare på JSC IT Partners.'
 		},
 		why: {
 			title: 'Varför jag började bygga system',
@@ -145,14 +145,14 @@ export const sv = {
 			title: 'Affärssystemet',
 			text: [
 				'På Nordic Metal Trade började jag med att automatisera offertflödet. Det blev starten på företagets affärssystem, som jag sedan planerade och byggde. Systemet samlar CRM, materialförfrågningar, offerter, order, inköp, lager, certifikat och transport, och är kopplat till Fortnox, Shiplink, Unifaun/nShift och Microsoft\u00A0365.',
-				'Jag är produktägare och ensam utvecklare, och var projektledare för införandet: test, utbildning och bytet från det gamla systemet.'
+				'Som produktägare och ensam utvecklare ledde jag införandet, från tester och utbildning till bytet från det gamla systemet.'
 			],
 			result: { before: 'Systemet har ', strong: 'cirka tio användare och sparar teamet över 20 timmar i veckan', after: '.' }
 		},
 		ai: {
 			title: 'Från system till AI',
 			text: [
-				'I dag bygger jag också in LLM:er i affärssystemet. AI-assistenten i systemet svarar kollegorna om order, lager, material och rutiner. Den kan också lägga upp kunder och göra om förfrågningar till offerter, men först när användaren har bekräftat.',
+				'Jag byggde in språkmodeller i affärssystemet. AI-assistenten svarar på frågor om order, lager, material och rutiner. Den kan också lägga upp kunder och göra om förfrågningar till offerter, men först när användaren har bekräftat.',
 				'Jag utvecklar med AI-kodagenter som tar ett ärende hela vägen till en granskad och mergad PR, och jag är sista instans.'
 			]
 		},
@@ -163,11 +163,17 @@ export const sv = {
 			// Same roles and track lines as the CV: steel = development, clay = sales.
 			career: [
 				{
-					period: 'jul 2019–nu',
+					period: 'Från mars 2027',
+					org: 'JSC IT Partners',
+					track: 'dev',
+					titles: ['Verksamhetsutvecklare']
+				},
+				{
+					period: 'jul 2019–feb 2027',
 					org: 'Nordic Metal Trade AB',
 					track: 'both',
-					titles: ['Systemutvecklare och systemansvarig, aug\u00A02025–nu', 'B2B-säljare med utvecklingsansvar, jul\u00A02019–jul\u00A02025 (80\u00A0% försäljning, 20\u00A0% utveckling)'],
-					text: 'Planerade och byggde företagets affärssystem. Är i dag produktägare och ensam utvecklare. Som säljare stod jag 2021 för ungefär hälften av företagets försäljning.'
+					titles: ['Systemutvecklare och systemansvarig, aug\u00A02025–feb\u00A02027', 'B2B-säljare med utvecklingsansvar, jul\u00A02019–jul\u00A02025 (80\u00A0% försäljning, 20\u00A0% utveckling)'],
+					text: 'Planerade och byggde företagets affärssystem som produktägare och ensam utvecklare. Som säljare stod jag 2021 för ungefär hälften av företagets försäljning.'
 				},
 				{
 					period: 'okt 2017–aug 2019',
@@ -193,7 +199,7 @@ export const sv = {
 			items: [
 				{ area: 'Utveckling', items: 'Python, FastAPI, Flask, SvelteKit, TypeScript, MySQL, REST-API:er, VBA' },
 				{ area: 'Drift och integration', items: 'Docker, Linux, Google Cloud, GitHub Actions, Fortnox, Microsoft 365, n8n' },
-				{ area: 'AI', items: 'Claude Code, Codex, agentflöden med kodgranskning, AI-assistenter' },
+				{ area: 'AI', items: 'LLM-applikationer, AI-agenter, MCP, RAG, evals, Claude Code, Codex' },
 				{ area: 'Verksamhet', items: 'Kravanalys, processkartläggning, projektledning, systeminförande, användarstöd' },
 				{ area: 'Affär', items: 'B2B-försäljning, förhandling, upphandling, budget' },
 				{ area: 'Språk', items: 'Svenska (modersmål), engelska (flytande)' }
