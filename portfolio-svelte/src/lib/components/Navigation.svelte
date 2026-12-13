@@ -11,7 +11,9 @@
 	let menuElement: HTMLDivElement;
 	let lastFocusedElement: HTMLElement | null = null;
 	let desktopMediaQuery: MediaQueryList | null = null;
-	let projectCurrent = $derived(page.url.pathname === pathTo('home') && page.url.hash === '#projects');
+	let projectCurrent = $derived(
+		page.url.pathname === pathTo('home') && ['#projects', '#offert', '#affarssystemet'].includes(page.url.hash)
+	);
 	let aboutCurrent = $derived(page.url.pathname === pathTo('about'));
 
 	function setBackgroundInert(inert: boolean) {
@@ -99,9 +101,9 @@
 
 <header class="site-header">
 	<nav class="site-nav" aria-label={t.nav.label}>
-		<a class="brand" href={pathTo('home')} onclick={() => closeMenu(false)}>
-			<span class="brand-name">Magnus Lixenstrand</span>
-			<span class="brand-role">{t.nav.role}</span>
+		<a class="brand" aria-label="Magnus Lixenstrand" href={pathTo('home')} onclick={() => closeMenu(false)}>
+			<span class="brand-name" aria-hidden="true">ML</span>
+			<span class="brand-location">{t.nav.location}</span>
 		</a>
 
 		<div bind:this={menuElement} class="nav-menu" class:active={hamburgerOpen} id="primary-navigation">
@@ -113,7 +115,10 @@
 			</ul>
 		</div>
 
-		<a href={t.cv.href} target="_blank" rel="noopener noreferrer" aria-label={t.cv.navLabel} class="nav-cv" onclick={() => closeMenu(false)}>{t.cv.nav}</a>
+		<a href={t.cv.href} target="_blank" rel="noopener noreferrer" aria-label={t.cv.navLabel} class="nav-cv" onclick={() => closeMenu(false)}>
+			{t.cv.nav}
+			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+		</a>
 
 		<button
 			bind:this={hamburgerButton}

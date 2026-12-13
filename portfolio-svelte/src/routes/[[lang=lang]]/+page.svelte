@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { texts } from '$lib/content';
+	import { pathTo, texts } from '$lib/content';
 	import PageMeta from '$lib/components/PageMeta.svelte';
 	import turnFrames from '$lib/truck-turn.json';
 	import type { PageProps } from './$types';
@@ -14,7 +14,7 @@
 	let prev = $state(1);
 	let back = $state(false); // the next shot uncovers the last one in the truck's direction,
 	let slow = $state(false); // at the truck's pace
-	let playing = $state(true);
+	let playing = $state(false);
 	let reduced = $state(false);
 	let wide = $state(false); // the truck only drives where the flow fits on one row
 	let phone = $state(false); // phones swipe between the shots instead
@@ -293,6 +293,7 @@
 	let homeNow = $state(0);
 	let homePrev = $state(0);
 	let homeAuto = $state(true);
+	let homePaused = $state(false);
 	let homeOff = $state(true);
 	let homeEl: HTMLElement;
 
@@ -307,12 +308,13 @@
 	const clips: HTMLVideoElement[] = [];
 
 	$effect(() => {
-		clips.forEach((v, i) => (i === homeNow && !homeOff && !reduced ? v.play().catch(() => {}) : v.pause()));
+		clips.forEach((v, i) => (i === homeNow && !homeOff && !homePaused && !reduced ? v.play().catch(() => {}) : v.pause()));
 	});
 
 	function clipEnded(i: number) {
+		if (homePaused || reduced) return;
 		if (homeAuto) homeShow((i + 1) % home.length);
-		else clips[i].play();
+		else clips[i].play().catch(() => {});
 	}
 
 	$effect(() => {
@@ -346,31 +348,60 @@
 	{@html `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`}
 </svelte:head>
 
-<section class="hero" aria-labelledby="hero-rubrik">
+<section class="hero hero-home" aria-labelledby="hero-rubrik">
+	<hgroup>
+		<h1 id="hero-rubrik">Magnus <span>Lixenstrand</span></h1>
+		<p class="hero-title">{t.jobTitle}</p>
+	</hgroup>
+	<figure class="hero-portrait">
+		<img src="/images/IMG_0830_optimized.jpg"
+			srcset="/images/IMG_0830-480.webp 480w, /images/IMG_0830-800.webp 800w, /images/IMG_0830.webp 1200w"
+			sizes="(max-width: 820px) 38vw, 592px"
+			alt={t.portraitAlt} width="1200" height="1200" fetchpriority="high">
+	</figure>
 	<div class="hero-copy">
-		<hgroup>
-			<h1 id="hero-rubrik">Magnus Lixenstrand</h1>
-			<p class="hero-title">{t.jobTitle}</p>
-			<p class="hero-subtitle">{t.subtitle}</p>
-		</hgroup>
 		<p class="lede">{t.home.hero.lede}</p>
-		<p class="hero-proof">{t.home.hero.proof.before}<strong>{t.home.hero.proof.strong}</strong>{t.home.hero.proof.after}</p>
+		<div class="results">
+			<p>
+				<strong>
+					30
+					<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M1 14h25m-10-10 10 10-10 10"/></svg>
+					<span class="sr-only">{t.home.hero.to}</span> 5 min
+				</strong>
+				{t.home.hero.quote}
+			</p>
+			<p><strong>{t.home.hero.time}</strong>{t.home.hero.saved}</p>
+		</div>
 		<div class="cta-group">
-			<a href="#affarssystemet" class="cta-primary">{t.seeErp}</a>
-			<a href={t.cv.href} target="_blank" rel="noopener noreferrer" aria-label={t.cv.openLabel} class="cta-secondary">{t.cv.open}</a>
-			<a href={t.cvOther.href} target="_blank" rel="noopener noreferrer" aria-label={t.cvOther.label} class="cta-secondary" lang={t.cvOther.lang}>{t.cvOther.short}</a>
+			<a href="#offert" class="cta-primary">
+				{t.home.hero.seeQuote}
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19M4 13l8 8 8-8"/></svg>
+			</a>
+			<a href={pathTo('about')} class="cta-secondary">{t.nav.about}</a>
 		</div>
 	</div>
-
-	<figure class="hero-portrait">
-		<picture>
-			<source type="image/webp" srcset="/images/IMG_0830-480.webp 480w, /images/IMG_0830-800.webp 800w, /images/IMG_0830.webp 1200w" sizes="(min-width: 821px) 22rem, 70vw">
-			<img src="/images/IMG_0830_optimized.jpg" alt={t.portraitAlt} width="1200" height="1200">
-		</picture>
-	</figure>
 </section>
 
 <section id="projects" class="work">
+	<article id="offert" class="quote" aria-labelledby="offert-rubrik">
+		<div class="quote-inner">
+			<div>
+				<p class="quote-client">Nordic Metal Trade</p>
+				<h2 id="offert-rubrik">{t.home.quote.title}</h2>
+				<p>{t.home.quote.intro}</p>
+				<p>{t.home.quote.detail}</p>
+				<a href="#affarssystemet">{t.seeErp} <span aria-hidden="true">↓</span></a>
+			</div>
+			<figure>
+				<a href="/images/erp-offert.webp" aria-label={t.home.quote.open} target="_blank" rel="noopener">
+					<img src="/images/erp-offert-1200.webp" srcset="/images/erp-offert-1200.webp 1200w, /images/erp-offert.webp 2400w"
+						sizes="(max-width: 560px) 315vw, (max-width: 820px) 100vw, 46vw"
+						alt={t.home.quote.alt} width="2400" height="1500">
+				</a>
+				<figcaption>{t.home.quote.caption}</figcaption>
+			</figure>
+		</div>
+	</article>
 	<article id="affarssystemet" class="erp" aria-labelledby="erp-rubrik">
 		<header class="erp-head">
 			<h2 id="erp-rubrik">{t.home.erp.title}</h2>
@@ -379,8 +410,7 @@
 
 		<div class="erp-show" role="group" aria-label={t.home.erp.showLabel} bind:this={showEl}>
 			<div class="flow-road">
-				<!-- Only a visitor about to pick a step can make the truck turn: load the turn then -->
-				<ol class="flow" aria-label={t.home.erp.flowLabel} bind:this={flowEl} onpointerenter={() => wide && preload()} onfocusin={() => wide && preload()}>
+				<ol class="flow" aria-label={t.home.erp.flowLabel} bind:this={flowEl}>
 					{#each flow as item, i}
 						<li class:here={at === i && !truck.gone}>
 							{#if item.shot}
@@ -403,7 +433,7 @@
 						style="background-size: {turnFrames.columns * 100}% {turnFrames.rows * 100}%; background-position: {((Math.max(turnFrame, 0) % turnFrames.columns) * 100) / (turnFrames.columns - 1)}% {(Math.floor(Math.max(turnFrame, 0) / turnFrames.columns) * 100) / (turnFrames.rows - 1)}%"
 					></span>
 				</div>
-				<div class="truck" class:left={truck.left} class:turning={turnFrame >= 0} class:driving={truck.driving} class:fast={truck.fast} class:gone={truck.gone} class:jump={truck.jump} class:paused={offscreen || hidden} style="--x: {truck.x}px; --y: {truck.y}px" aria-hidden="true" bind:this={truckEl} ontransitionend={arrived} ontransitioncancel={arrived}>
+				<div class="truck" class:ready={seen && !reduced} class:left={truck.left} class:turning={turnFrame >= 0} class:driving={truck.driving} class:fast={truck.fast} class:gone={truck.gone} class:jump={truck.jump} class:paused={offscreen || hidden} style="--x: {truck.x}px; --y: {truck.y}px" aria-hidden="true" bind:this={truckEl} ontransitionend={arrived} ontransitioncancel={arrived}>
 					<span class="truck-render"></span>
 				</div>
 			</div>
@@ -479,6 +509,11 @@
 						{#each home as item, i}
 							<button type="button" class="flow-step" aria-pressed={i === homeNow} onclick={() => ((homeAuto = false), homeShow(i))}>{item.name}</button>
 						{/each}
+						{#if !reduced}
+							<button type="button" class="clip-toggle" onclick={() => (homePaused = !homePaused)}>
+								{homePaused ? t.home.side.hemma.play : t.home.side.hemma.pause}
+							</button>
+						{/if}
 					</span>
 					{t.home.side.hemma.caption}
 				</figcaption>

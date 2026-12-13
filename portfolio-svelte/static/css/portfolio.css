@@ -1,5 +1,6 @@
 /* Layout: every band shares one measure */
 .site-nav,
+.quote-inner,
 .hero,
 .erp,
 .agents,
@@ -21,7 +22,7 @@
 }
 
 .site-nav {
-	min-height: 4.5rem;
+	min-height: 5rem;
 	display: flex;
 	align-items: center;
 	gap: 1.75rem;
@@ -29,8 +30,8 @@
 
 .brand {
 	display: flex;
-	align-items: baseline;
-	gap: 0.75rem;
+	align-items: center;
+	gap: 1.125rem;
 	min-width: 0;
 	margin-right: auto;
 	padding-block: 0.6rem;
@@ -43,17 +44,24 @@
 }
 
 .brand-name {
-	font-family: var(--display);
-	font-size: 1.55rem;
-	font-weight: 700;
-	line-height: 1;
-	letter-spacing: -0.01em;
-	white-space: nowrap;
+	display: inline-flex;
+	align-items: baseline;
+	font: 700 2.5rem/0.95 var(--display);
+	letter-spacing: -0.06em;
 }
 
-.brand-role {
+.brand-name::after {
+	content: "";
+	width: 0.18em;
+	height: 0.18em;
+	margin-left: 0.08em;
+	background: var(--clay);
+}
+
+.brand-location {
 	color: var(--ink-soft);
-	font-size: 0.9rem;
+	font-size: 1rem;
+	font-weight: 500;
 	white-space: nowrap;
 }
 
@@ -71,7 +79,7 @@
 	align-items: center;
 	min-height: 2.75rem;
 	color: var(--ink);
-	font-size: 0.975rem;
+	font-size: 1.125rem;
 	font-weight: 600;
 	text-decoration: none;
 	white-space: nowrap;
@@ -92,18 +100,17 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	min-width: 2.75rem;
 	min-height: 2.75rem;
-	padding: 0.5rem 1.1rem;
-	background: var(--steel-dark);
-	color: var(--on-dark);
-	font-weight: 700;
+	gap: 1rem;
+	padding: 0.5rem 1.125rem;
+	border: 1.5px solid var(--steel-dark);
+	font-weight: 650;
+	color: var(--steel-dark);
 	text-decoration: none;
-	transition: background-color 160ms ease-out;
 }
 
 .nav-cv:hover {
-	background: var(--steel);
+	background: var(--steel-dark);
 	color: var(--on-dark);
 }
 
@@ -169,10 +176,6 @@
 	min-width: 0;
 }
 
-.hero hgroup {
-	margin-bottom: 1.75rem;
-}
-
 .hero h1 {
 	max-width: 13ch;
 	margin-bottom: 1.75rem;
@@ -190,51 +193,12 @@
 	font-size: clamp(2.5rem, min(11cqi, 12vh), 5.25rem);
 }
 
-.hero hgroup h1 {
-	margin-bottom: 1.25rem;
-}
-
-.hero-title,
-.hero-subtitle {
-	margin-bottom: 0;
-	font-family: var(--display);
-	font-weight: 600;
-	line-height: 1.1;
-}
-
-.hero-title {
-	font-size: clamp(1.75rem, 1.2vw + 1.4rem, 2.5rem);
-	color: var(--steel);
-}
-
-.hero-subtitle {
-	margin-top: 0.35rem;
-	font-size: clamp(1.3rem, 0.6vw + 1.1rem, 1.75rem);
-	color: var(--ink-soft);
-}
-
 .lede {
 	max-width: 58ch;
 	margin-bottom: 0;
 	font-size: clamp(1.1rem, 0.35vw + 1rem, 1.3rem);
 	line-height: 1.55;
 	color: var(--ink-soft);
-}
-
-.hero-proof {
-	max-width: 46ch;
-	margin: 1.5rem 0 0;
-	padding-top: 1.25rem;
-	border-top: 1px solid var(--line);
-	font-size: clamp(1.1rem, 0.35vw + 1rem, 1.3rem);
-	font-weight: 600;
-	line-height: 1.45;
-	color: var(--ink);
-}
-
-.hero-proof strong {
-	font-weight: 700;
-	white-space: nowrap;
 }
 
 .hero-portrait {
@@ -253,9 +217,333 @@
 	background: var(--surface-strong);
 }
 
+/* Home and the featured quote */
+.hero-home {
+	grid-template-columns: minmax(0, 1fr) 36%;
+	gap: 0 7%;
+	padding-block: clamp(2rem, 4.2vw, 3.75rem);
+}
+
+.hero-home hgroup {
+	align-self: end;
+}
+
+.hero-home h1 {
+	max-width: none;
+	font-size: clamp(4.75rem, 7vw, 6.8rem);
+	line-height: 0.92;
+	letter-spacing: -0.025em;
+	margin: 0;
+}
+
+.hero-home h1 span {
+	display: block;
+}
+
+.hero-title {
+	margin: 1.375rem 0 0;
+	font: 600 2.25rem/1.1 var(--display);
+	color: var(--steel);
+}
+
+.hero-home .hero-portrait {
+	grid-area: 1 / 2 / 3 / 3;
+	align-self: stretch;
+}
+
+.hero-home .hero-portrait img {
+	height: 100%;
+	max-height: 37rem;
+	aspect-ratio: auto;
+	object-position: 50% 27%;
+}
+
+.hero-home .hero-copy {
+	margin-top: 1.3125rem;
+}
+
+.hero-home .lede {
+	max-width: 37.2rem;
+	font-size: clamp(1.25rem, 1.6vw, 1.4375rem);
+	line-height: 1.44;
+	color: #2e4250;
+}
+
+.results {
+	display: flex;
+	align-items: center;
+	max-width: 36rem;
+	border-top: 1px solid var(--line);
+	margin-top: 1.7rem;
+	padding-top: 1.125rem;
+}
+
+.results p {
+	margin: 0;
+	font-size: 1.0625rem;
+	line-height: 1.3;
+	color: var(--ink-soft);
+}
+
+.results p:first-child {
+	flex: 0 0 45%;
+}
+
+.results p + p {
+	border-left: 1px solid var(--line);
+	padding-left: 7%;
+}
+
+.results strong {
+	display: flex;
+	align-items: center;
+	gap: 0.22em;
+	margin-bottom: 0.3125rem;
+	font: 600 clamp(2rem, 8cqi, 2.875rem)/1.1 var(--display);
+	letter-spacing: -0.012em;
+	color: var(--steel-dark);
+}
+
+.results strong svg {
+	width: 0.74em;
+	height: 0.74em;
+	fill: none;
+	stroke: var(--clay);
+	stroke-width: 1.9;
+}
+
+.hero-home .cta-group {
+	margin-top: 2rem;
+	gap: 1rem 2rem;
+	font-size: 1.1875rem;
+}
+
+.hero-home .cta-primary {
+	gap: 1.5rem;
+	padding: 0.875rem 1.45rem;
+}
+
+.nav-cv svg,
+.cta-primary svg {
+	width: 1.125rem;
+	height: 1.125rem;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.7;
+}
+
+.quote {
+	background: var(--steel-dark);
+	color: var(--on-dark);
+	padding-block: 2.625rem 4rem;
+	margin-bottom: clamp(4rem, 8vw, 6rem);
+}
+
+.quote-inner {
+	display: grid;
+	grid-template-columns: 40% 1fr;
+	gap: 6%;
+}
+
+.quote h2 {
+	font: 600 clamp(2.6rem, 4vw, 3.5625rem)/1 var(--display);
+	letter-spacing: -0.015em;
+	margin: 1rem 0 0;
+}
+
+.quote p {
+	margin: 1.5rem 0 0;
+	font-size: 1.25rem;
+	line-height: 1.45;
+	color: var(--on-dark-soft);
+}
+
+.quote .quote-client {
+	display: flex;
+	align-items: center;
+	gap: 0.875rem;
+	font-size: 1rem;
+	font-weight: 600;
+	letter-spacing: 0.085em;
+	text-transform: uppercase;
+	margin: 0;
+}
+
+.quote-client::before {
+	content: "";
+	width: 2.125rem;
+	height: 2px;
+	background: #d78561;
+}
+
+.quote-inner > div a {
+	display: inline-flex;
+	gap: 0.75rem;
+	padding-block: 0.7rem;
+	margin-top: 1rem;
+	color: var(--on-dark);
+	font-weight: 600;
+	text-underline-offset: 0.3em;
+}
+
+.quote :focus-visible {
+	outline-color: var(--on-dark);
+}
+
+.quote figure {
+	margin: 0;
+	align-self: start;
+	min-width: 0;
+}
+
+.quote figure a {
+	display: block;
+	cursor: zoom-in;
+}
+
+.quote img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.quote figcaption {
+	margin-top: 0.6rem;
+	font-size: 0.95rem;
+	color: var(--on-dark-soft);
+}
+
+@media (max-width: 820px) {
+	.hero.hero-home {
+		grid-template-columns: 1fr 31%;
+		gap: 0 0.625rem;
+		padding-block: 2rem 2.25rem;
+	}
+
+	.hero-home hgroup {
+		align-self: center;
+	}
+
+	.hero-home h1 {
+		font-size: clamp(2.25rem, 12.8vw, 5rem);
+		line-height: 0.96;
+	}
+
+	.hero-title {
+		font-size: clamp(1.4rem, 6.6vw, 2.2rem);
+		margin-top: 0.75rem;
+	}
+
+	.hero-home .hero-portrait {
+		grid-area: 1 / 2 / 2 / 3;
+		align-self: center;
+		width: 100%;
+	}
+
+	.hero-home .hero-portrait img {
+		aspect-ratio: 4 / 5;
+		height: auto;
+	}
+
+	.hero-home .hero-copy {
+		grid-column: 1 / -1;
+		margin-top: 1.5rem;
+	}
+
+	.hero-home .lede {
+		font-size: 1.125rem;
+		line-height: 1.46;
+	}
+
+	.results {
+		margin-top: 1.375rem;
+		align-items: start;
+	}
+
+	.results p {
+		font-size: 0.9125rem;
+		line-height: 1.26;
+	}
+
+	.results p:first-child {
+		flex-basis: 44%;
+	}
+
+	.results p + p {
+		padding-left: 6%;
+	}
+
+	.results strong {
+		font-size: clamp(1.5rem, 9.1cqi, 2.5625rem);
+		gap: 0.15em;
+	}
+
+	.hero-home .cta-group {
+		gap: 0.5rem 1.5rem;
+		margin-top: 1.5625rem;
+		font-size: 1.0625rem;
+	}
+
+	.hero-home .cta-primary {
+		flex: none;
+		padding: 0.8125rem 1.15rem;
+		gap: 0.875rem;
+	}
+
+	.quote {
+		padding-block: 1.9375rem 2.75rem;
+	}
+
+	.quote-inner {
+		grid-template-columns: 1fr;
+		gap: 1.375rem;
+	}
+
+	.quote .quote-client {
+		font-size: 0.8125rem;
+	}
+
+	.quote h2 {
+		font-size: 2.25rem;
+		line-height: 1.03;
+		margin-top: 0.75rem;
+	}
+
+	.quote p {
+		font-size: 1.0625rem;
+		margin-top: 1rem;
+	}
+}
+
+@media (max-width: 340px) {
+	.hero-home .cta-group {
+		column-gap: 1rem;
+	}
+
+	.hero-home .cta-primary {
+		padding-inline: 0.85rem;
+		gap: 0.5rem;
+	}
+}
+
+/* Show prices and margin at a readable scale. The link opens the entire quote. */
+@media (max-width: 560px) {
+	.quote figure a {
+		aspect-ratio: 355 / 231;
+		overflow: hidden;
+	}
+
+	.quote img {
+		width: 383%;
+		max-width: none;
+		margin-left: -263%;
+		transform: translateY(-17.2%);
+	}
+}
+
 /* Work: the business system */
 .work {
-	padding-block: clamp(4rem, 9vw, 7.5rem);
+	padding-bottom: clamp(4rem, 9vw, 7.5rem);
 	background: var(--surface);
 	border-top: 1px solid var(--line);
 }
@@ -813,10 +1101,14 @@
 	color: var(--ink-soft);
 }
 
-/* Narrow desktop: room for the menu and the language switcher next to the role */
+/* Narrow desktop */
 @media (min-width: 821px) and (max-width: 959px) {
-	.nav-menu ul {
-		gap: 1.25rem;
+	.nav-menu ul, .site-nav {
+		gap: 1.1rem;
+	}
+
+	.brand-location {
+		display: none;
 	}
 }
 
@@ -828,10 +1120,21 @@
 	}
 
 	.site-nav {
+		min-height: 4rem;
 		gap: 0.75rem;
 	}
 
-	.brand-role {
+	.nav-cv {
+		gap: 0.625rem;
+		padding: 0.4rem 0.8125rem;
+		font-size: 1rem;
+	}
+
+	.brand-name {
+		font-size: 2rem;
+	}
+
+	.brand-location {
 		display: none;
 	}
 
@@ -843,8 +1146,8 @@
 		width: 2.75rem;
 		height: 2.75rem;
 		padding: 0.6rem;
-		border: 1px solid var(--line);
-		background: var(--surface);
+		border: 0;
+		background: transparent;
 		flex: 0 0 auto;
 	}
 
@@ -870,7 +1173,7 @@
 
 	.nav-menu {
 		position: fixed;
-		top: 4.5rem;
+		top: 4.0625rem;
 		right: 0;
 		bottom: 0;
 		z-index: var(--z-menu);
@@ -909,7 +1212,7 @@
 	.nav-overlay {
 		display: block;
 		position: fixed;
-		inset: 4.5rem 0 0;
+		inset: 4.0625rem 0 0;
 		z-index: var(--z-overlay);
 		border: 0;
 		background: color-mix(in srgb, var(--ink) 45%, transparent);
@@ -937,10 +1240,6 @@
 
 /* Phone */
 @media (max-width: 560px) {
-	.brand-name {
-		font-size: 1.35rem;
-	}
-
 	.cta-primary {
 		flex: 1 1 100%;
 	}
@@ -1022,9 +1321,14 @@
 	display: block;
 	width: 100%;
 	height: 100%;
-	background: url('/images/truck/scania-drive.webp?v=3') 0 0 / 100% 2500% no-repeat;
+	background: url('/images/truck/scania-preview.webp') 0 0 / 100% 100% no-repeat;
 	/* Fade the empty margins so the rendered shadow has no rectangular edge. */
 	mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+}
+
+.truck.ready .truck-render {
+	background-image: url('/images/truck/scania-drive.webp?v=3');
+	background-size: 100% 2500%;
 }
 
 .truck.driving .truck-render {
@@ -1044,7 +1348,7 @@
 	margin-left: calc(var(--w) * -0.75);
 }
 
-.truck.left .truck-render {
+.truck.ready.left .truck-render {
 	background-image: url('/images/truck/scania-drive-left.webp?v=1');
 }
 
@@ -1069,11 +1373,12 @@
 
 .turn-render {
 	visibility: hidden;
-	background: url('/images/truck/scania-turn.webp?v=2') no-repeat;
 }
 
 .turn.turning .turn-render {
 	visibility: visible;
+	background-image: url('/images/truck/scania-turn.webp?v=2');
+	background-repeat: no-repeat;
 }
 
 /* The side road grows out from the road, then fades once the truck has left it */
@@ -1243,9 +1548,22 @@
 	scroll-margin-top: 6rem;
 }
 
+.clip-toggle {
+	border: 0;
+	background: transparent;
+	color: var(--steel);
+	margin-left: auto;
+	padding: 0.5rem 0;
+	cursor: pointer;
+	font: inherit;
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
+}
+
 .home-steps {
 	display: flex;
-	gap: 1.25rem;
+	flex-wrap: wrap;
+	gap: 0.15rem 1rem;
 	margin-bottom: 0.35rem;
 }
 

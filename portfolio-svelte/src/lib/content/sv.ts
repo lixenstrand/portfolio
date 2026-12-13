@@ -20,7 +20,7 @@ export const sv = {
 	},
 	cv: {
 		href: cvFiles.sv,
-		nav: 'CV',
+		nav: 'CV (PDF)',
 		navLabel: 'CV, PDF i ny flik',
 		link: 'CV (PDF)',
 		linkLabel: 'CV (PDF), öppnas i ny flik',
@@ -38,7 +38,7 @@ export const sv = {
 
 	nav: {
 		label: 'Huvudnavigation',
-		role: `${jobTitle}, Jönköping`,
+		location: 'Jönköping, Sverige',
 		projects: 'Projekt',
 		about: 'Om mig',
 		contact: 'Kontakt',
@@ -71,12 +71,24 @@ export const sv = {
 		// Only AI and LLM knowledge that his code backs up
 		knowsAbout: ['LLM-applikationer', 'AI-agenter', 'Model Context Protocol (MCP)', 'Retrieval-augmented generation (RAG)', 'Evals för LLM:er'],
 		hero: {
-			lede: 'Tolv år i försäljning lärde mig var arbetet fastnar. Som produktägare och ensam utvecklare byggde jag Nordic Metal Trades affärssystem från grunden. Det kortade tiden för en offert från 30 till 5 minuter.',
-			proof: { before: 'Systemet används varje dag av ungefär tio personer och sparar teamet över ', strong: '20 timmar i veckan', after: '.' }
+			lede: 'Som stålsäljare skrev jag ofta in samma uppgifter flera gånger. Jag byggde Nordic Metal Trades affärssystem för att slippa dubbelarbetet.',
+			to: 'till',
+			quote: 'per offert',
+			time: 'Över 20 timmar',
+			saved: 'sparade i veckan för teamet',
+			seeQuote: 'Se offertflödet'
+		},
+		quote: {
+			title: 'Från förfrågan till färdig offert',
+			intro: 'Jarvis, AI-assistenten i affärssystemet, kan göra om en förfrågan till en offert. Säljaren godkänner förslaget först.',
+			detail: 'Säljaren ser täckningsbidraget direkt på varje offertrad. Fraktpriset hämtas från transportören och läggs till i samma vy.',
+			alt: 'Offert med inpris, utpris och täckningsbidrag på varje rad',
+			caption: 'Offert från testmiljön med påhittade uppgifter.',
+			open: 'Öppna hela offerten i ny flik'
 		},
 		erp: {
 			title: 'Ett eget affärssystem för hela flödet',
-			intro: 'Nordic Metal Trade säljer stål och metall till industrikunder i Europa. Affärssystemet är skräddarsytt efter hur företaget arbetar.',
+			intro: 'Nordic Metal Trade säljer stål och metall till industrikunder i Europa. Omkring tio personer använder systemet varje dag, från första kundkontakten till bokföringen.',
 			showLabel: 'Flödet med skärmbilder',
 			flowLabel: 'Flödet i affärssystemet',
 			// Steps with a shot switch the screenshot; the rest point to their story row
@@ -119,6 +131,8 @@ export const sv = {
 				{ name: 'Majo', text: 'Jag vidareutvecklar Majo, en Android\u00A0TV-app som spelar film och serier från användarens egna Plex-, Jellyfin- och Emby-servrar. En LLM översätter undertexterna medan filmen spelas. Jag har gjort ett nytt TV-gränssnitt med taktilt fokus. Agenter bygger och släpper nya versioner när jag ber om det, och appen erbjuder dem sedan på TV:n.' }
 			],
 			hemma: {
+				pause: 'Pausa film',
+				play: 'Spela film',
 				views: [
 					{ name: 'Hem', shot: 'hemma-hem', alt: 'Startsidan i Hemma på en surfplatta: torken och disken är klara, inne- och utetemperatur och scener som Morgon, Film och Godnatt' },
 					{ name: 'Rum', shot: 'hemma-rum', alt: 'Rummen i Hemma: vardagsrummet öppnas, en lampa släcks och en annan dimmas från 36 till 10 procent' },
@@ -152,7 +166,7 @@ export const sv = {
 		ai: {
 			title: 'Från system till AI',
 			text: [
-				'Jag byggde in språkmodeller i affärssystemet. AI-assistenten svarar på frågor om order, lager, material och rutiner. Den kan också lägga upp kunder och göra om förfrågningar till offerter, men först när användaren har bekräftat.',
+				'Jag byggde in språkmodeller i affärssystemet. Jarvis, AI-assistenten i affärssystemet, svarar på frågor om order, lager, material och rutiner. Den kan också lägga upp kunder och göra om förfrågningar till offerter, men först när användaren har bekräftat.',
 				'Jag utvecklar med AI-kodagenter som tar ett ärende hela vägen till en granskad och mergad PR, och jag är sista instans.'
 			]
 		},

@@ -19,7 +19,7 @@ export const en: typeof sv = {
 	},
 	cv: {
 		href: cvFiles.en,
-		nav: 'CV',
+		nav: 'CV (PDF)',
 		navLabel: 'CV, PDF in a new tab',
 		link: 'CV (PDF)',
 		linkLabel: 'CV (PDF), opens in a new tab',
@@ -36,7 +36,7 @@ export const en: typeof sv = {
 
 	nav: {
 		label: 'Main navigation',
-		role: `${jobTitle}, Jönköping`,
+		location: 'Jönköping, Sweden',
 		projects: 'Projects',
 		about: 'About',
 		contact: 'Contact',
@@ -68,12 +68,24 @@ export const en: typeof sv = {
 		description: `Magnus Lixenstrand is an ${jobTitle} in Jönköping, Sweden, building LLMs into real business workflows. He planned and built Nordic Metal Trade’s ERP system, which saves the team more than 20 hours a week.`,
 		knowsAbout: ['LLM applications', 'AI agents', 'Model Context Protocol (MCP)', 'Retrieval-augmented generation (RAG)', 'LLM evals'],
 		hero: {
-			lede: 'Twelve years in sales taught me where work gets stuck. As product owner and sole developer, I built Nordic Metal Trade’s ERP system from scratch. That cut the time to prepare a quote from 30 to 5 minutes.',
-			proof: { before: 'About ten people use the system every day, and it saves the team more than ', strong: '20 hours a week', after: '.' }
+			lede: 'When I sold steel, I often had to enter the same information several times. I built Nordic Metal Trade’s ERP system to cut out that duplicate work.',
+			to: 'to',
+			quote: 'per quote',
+			time: 'Over 20 hours',
+			saved: 'saved by the team each week',
+			seeQuote: 'See the quote flow'
+		},
+		quote: {
+			title: 'From enquiry to finished quote',
+			intro: 'Jarvis, the AI assistant in the ERP system, can turn an enquiry into a quote. The salesperson approves the suggestion first.',
+			detail: 'The salesperson sees the contribution margin for each line. The system retrieves the freight rate from the carrier and adds it to the same view.',
+			alt: 'Quote showing cost, selling price and contribution margin per line',
+			caption: 'A sample quote with fictional data from the test environment.',
+			open: 'Open the full quote in a new tab'
 		},
 		erp: {
 			title: 'An in-house ERP system for the whole workflow',
-			intro: 'Nordic Metal Trade sells steel and metals to industrial customers in Europe. The ERP system is tailored to how the company works.',
+			intro: 'Nordic Metal Trade sells steel and metals to industrial customers in Europe. About ten people use the system every day, from first contact with a customer through to accounting.',
 			showLabel: 'The workflow in screenshots',
 			flowLabel: 'The workflow in the ERP system',
 			flow: [
@@ -115,6 +127,8 @@ export const en: typeof sv = {
 				{ name: 'Majo', text: 'I’m continuing to develop Majo, an Android\u00A0TV app that plays movies and shows from the user’s own Plex, Jellyfin and Emby servers. An LLM translates the subtitles while the movie plays. I’ve made a new TV interface with tactile focus. Agents build and publish new versions when I ask, and the app then offers them on the TV.' }
 			],
 			hemma: {
+				pause: 'Pause video',
+				play: 'Play video',
 				views: [
 					{ name: 'Home', shot: 'hemma-hem', alt: 'The Hemma home screen on a tablet: the dryer and the dishwasher are done, indoor and outdoor temperature, and scenes such as Morning, Movie and Good night' },
 					{ name: 'Rooms', shot: 'hemma-rum', alt: 'Rooms in Hemma: the living room opens, one lamp is switched off and another is dimmed from 36 to 10 percent' },
@@ -148,7 +162,7 @@ export const en: typeof sv = {
 		ai: {
 			title: 'From systems to AI',
 			text: [
-				'I integrated LLMs into the ERP system. Its AI assistant answers users’ questions about orders, stock, materials and routines. It can also create customers and turn enquiries into quotes, but only once the user confirms.',
+				'I integrated LLMs into the ERP system. Jarvis, the AI assistant in the ERP system, answers questions about orders, stock, materials and routines. It can also create customers and turn enquiries into quotes, but only once the user confirms.',
 				'I develop with AI coding agents that take an issue all the way to a reviewed and merged PR, and I’m the final check.'
 			]
 		},

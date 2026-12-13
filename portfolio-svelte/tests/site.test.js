@@ -22,6 +22,7 @@ const localeByLang = { sv: 'sv_SE', en: 'en_US' };
 
 // The Yrkestitel, the title Magnus is presented with everywhere (CONTEXT.md)
 const jobTitleByLang = { sv: 'AI-utvecklare', en: 'AI Engineer' };
+const jobSearch = /jag söker (?:roller|jobb|nya utmaningar)|I(?:[’']m| am) looking for [^.]*\b(?:roles|jobs|opportunities)\b/i;
 
 // Majo is an app Magnus develops further, never one he built (CONTEXT.md)
 const majoByLang = { sv: 'Jag vidareutvecklar Majo, en Android TV-app', en: 'I’m continuing to develop Majo, an Android TV app' };
@@ -134,6 +135,10 @@ for (const { path, lang, sv, en } of pages) {
 		}
 	});
 
+	test(`${path} does not advertise a job search`, async () => {
+		assert.doesNotMatch(text(await get(path)), jobSearch);
+	});
+
 	test(`${path} shows no Tailscale address`, async () => {
 		assert.equal((await served(path)).match(tailscale)?.[0], undefined);
 	});
@@ -148,6 +153,18 @@ for (const { path, lang } of homePages) {
 	test(`${path} is headed by Magnus' name`, async () => {
 		const headings = [...(await get(path)).matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map(([, inner]) => text(inner));
 		assert.deepEqual(headings, ['Magnus Lixenstrand']);
+	});
+
+	test(`${path} links the featured quote to the full ERP workflow`, async () => {
+		const html = await get(path);
+		const quote = html.match(/<article id="offert"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+		assert.ok(quote);
+		assert.ok(links(html).some((a) => a.href === '#offert'));
+		assert.ok(links(quote).some((a) => a.href === '#affarssystemet'));
+		assert.match(html, /id="affarssystemet"/);
+		const shot = links(quote).find((a) => a.href?.startsWith('/images/erp-offert.'));
+		assert.ok(shot);
+		assert.equal((await fetch(base + shot.href)).status, 200);
 	});
 
 	test(`${path} gives search engines the Yrkestitel in ${lang}`, async () => {
@@ -211,6 +228,7 @@ for (const { path, lang } of pages.filter((page) => page.sv === '/about')) {
 			input: Buffer.from(await res.arrayBuffer()), encoding: 'utf8'
 		});
 		assert.ok(pdf.includes(jobTitleByLang[lang]));
+		assert.doesNotMatch(pdf.replace(/\s+/g, ' '), jobSearch);
 		assert.doesNotMatch(pdf, tailscale);
 		if (blocklist) assert.deepEqual(blocklist.filter((word) => pdf.toLowerCase().includes(word)), []);
 
