@@ -20,6 +20,10 @@ const otherByLang = { sv: 'en', en: 'sv' };
 
 const localeByLang = { sv: 'sv_SE', en: 'en_US' };
 
+// On the public domain Cloudflare replaces mailto links until its script runs.
+// The fragment holds the protected address, not a section ID on the website.
+const cloudflareEmail = /^\/cdn-cgi\/l\/email-protection#(?:[a-f0-9]{2})+$/i;
+
 // The Yrkestitel, the title Magnus is presented with everywhere (CONTEXT.md)
 const jobTitleByLang = { sv: 'AI-utvecklare', en: 'AI Engineer' };
 const jobSearch = /jag söker (?:roller|jobb|nya utmaningar)|I(?:[’']m| am) looking for [^.]*\b(?:roles|jobs|opportunities)\b/i;
@@ -125,10 +129,16 @@ for (const { path, lang, sv, en } of pages) {
 		const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
 		assert.ok(footer?.includes('id="kontakt"'));
 		assert.equal((html.match(/ id="kontakt"/g) ?? []).length, 1);
-		for (const scheme of ['mailto:', 'https://www.linkedin.com/']) {
-			const matching = links(html).filter((a) => a.href?.startsWith(scheme));
-			assert.equal(matching.length, 1, scheme);
-			assert.ok(footer.includes(matching[0].href));
+		const email = links(html).filter((a) => a.href?.startsWith('mailto:') || cloudflareEmail.test(a.href));
+		const linkedIn = links(html).filter((a) => a.href?.startsWith('https://www.linkedin.com/'));
+		assert.equal(email.length, 1);
+		assert.equal(linkedIn.length, 1);
+		assert.ok(footer.includes(email[0].href) && footer.includes(linkedIn[0].href));
+		if (cloudflareEmail.test(email[0].href)) {
+			assert.match(footer, /data-cfemail="[a-f0-9]+"/i);
+			assert.match(html, /<script\b[^>]*src="\/cdn-cgi\/scripts\/[^"]*\/email-decode\.min\.js"/);
+		} else {
+			assert.equal(email[0].href, 'mailto:mlixenstrand@gmail.com');
 		}
 		const cvPaths = links(footer).filter((a) => a.href?.startsWith('/cv/')).map((a) => new URL(a.href, base).pathname);
 		assert.deepEqual(cvPaths, [cvByLang[lang], cvByLang[otherByLang[lang]]]);
@@ -138,7 +148,7 @@ for (const { path, lang, sv, en } of pages) {
 		const html = await get(path);
 		const destinations = new Map([[path, html]]);
 		for (const { href } of links(html)) {
-			if (!href?.includes('#')) continue;
+			if (!href?.includes('#') || cloudflareEmail.test(href)) continue;
 			const url = new URL(href, base + path);
 			if (url.origin !== new URL(base).origin || !url.hash) continue;
 			if (!destinations.has(url.pathname)) destinations.set(url.pathname, await get(url.pathname));

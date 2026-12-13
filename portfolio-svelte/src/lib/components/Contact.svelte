@@ -8,8 +8,9 @@
 <section id="kontakt" class="contact" aria-labelledby="kontakt-rubrik" tabindex="-1">
 	<h2 id="kontakt-rubrik" class="eyebrow">{t.contact.title}</h2>
 	<div class="contact-body">
+		<!-- Keep the email text separate from the space before the arrow when Cloudflare restores it. -->
 		<a class="contact-email" href="mailto:{email}">
-			{email}
+			<span>{email}</span>
 			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4 M4 4h16v16"/></svg>
 		</a>
 		<ul class="contact-links">
